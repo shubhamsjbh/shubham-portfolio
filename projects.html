@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI, computer vision and machine learning projects by Shubham Jadhav.">
+<meta name="keywords" content="AI engineer, ML engineer, LangChain, Python, computer vision, data analyst, portfolio">
+<meta name="author" content="Shubham Jadhav">
+<meta property="og:title" content="Projects — Shubham Jadhav">
+<meta property="og:description" content="AI, computer vision and machine learning projects by Shubham Jadhav.">
+<meta property="og:type" content="website">
+<title>Projects — Shubham Jadhav</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+      colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+    }
+  }
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{font-family:'DM Sans',sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:'PT Sans',sans-serif}
+body{transition:background-color .3s,color .3s}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#FF6B2B;border-radius:99px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* nav underline animation */
+.nl{position:relative}
+.nl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .22s cubic-bezier(.4,0,.2,1)}
+.nl:hover::after,.nl.on::after{width:100%}
+.nl.on{font-weight:500}
+
+/* shimmer button */
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:rgba(255,255,255,.18);transform:skewX(-20deg);transition:left .4s cubic-bezier(.4,0,.2,1)}
+.shimmer:hover::after{left:160%}
+
+/* photo frames */
+.pf{overflow:hidden;background:#d4d4d8}
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* card hover */
+.card-h{transition:transform .28s cubic-bezier(.4,0,.2,1),border-color .18s}
+.card-h:hover{transform:translateY(-4px)}
+
+/* skill tag */
+.stag{transition:border-color .18s}
+
+[x-cloak]{display:none!important}
+</style>
+</head>
+
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc||mm?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+    <a href="index.html" class="font-display font-bold text-xl tracking-tight"><span class="text-zinc-900 dark:text-white">shubham</span><span class="text-accent">.ai</span></a>
+    <ul class="hidden md:flex items-center gap-8 text-sm" role="list"><li><a href="index.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors ">Home</a></li><li><a href="about.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors ">About</a></li><li><a href="experience.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors ">Experience</a></li><li><a href="projects.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors on !text-zinc-900 dark:!text-white">Projects</a></li><li><a href="contact.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors ">Contact</a></li></ul>
+    <div class="flex items-center gap-3">
+      <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors" :aria-label="dark?'Light mode':'Dark mode'"><svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg><svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg></button>
+      <a href="contact.html" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Hire me <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+      <button @click="mm=!mm" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="mm" aria-label="Toggle menu"><svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg><svg x-show="mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak x-transition class="md:hidden border-t border-zinc-100 dark:border-zinc-900">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-sm font-medium" role="list"><li><a href="index.html" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Home</a></li><li><a href="about.html" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">About</a></li><li><a href="experience.html" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Experience</a></li><li><a href="projects.html" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Projects</a></li><li><a href="contact.html" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Contact</a></li></ul>
+  </div>
+</header>
+<main>
+<section class="pt-36 pb-16 relative overflow-hidden"><div class="absolute top-10 right-0 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div><div class="relative max-w-6xl mx-auto px-6"><p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">My work</p><h1 class="reveal d1 font-display font-bold text-5xl md:text-6xl text-zinc-900 dark:text-white tracking-tight">Projects</h1><p class="reveal d2 text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-2xl mt-5">AI agents, computer vision and machine learning.</p></div></section>
+<section class="pb-24"><div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-3 gap-6"><a href="project-email-agent.html" class="reveal d1 card-h group rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent p-7 flex flex-col"><p class="font-display font-bold text-5xl text-accent/30 mb-4">01</p><div class="flex flex-wrap gap-2 mb-4"><span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">Generative AI</span><span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Gmail API</span><span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">LLM</span></div><h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-3 group-hover:text-accent transition-colors">AI Email Automation Agent</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-6">An AI agent that classifies incoming emails, prioritizes them and drafts context-aware replies.</p><span class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 dark:text-white">View case study <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span></a><a href="project-gesture-control.html" class="reveal d2 card-h group rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent p-7 flex flex-col"><p class="font-display font-bold text-5xl text-accent/30 mb-4">02</p><div class="flex flex-wrap gap-2 mb-4"><span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">Computer Vision</span><span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Python</span><span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">OpenCV</span></div><h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-3 group-hover:text-accent transition-colors">Vision-Based Gesture Control Interface</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-6">A real-time application that turns webcam hand gestures into system commands.</p><span class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 dark:text-white">View case study <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span></a><a href="project-house-price-prediction.html" class="reveal d3 card-h group rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent p-7 flex flex-col"><p class="font-display font-bold text-5xl text-accent/30 mb-4">03</p><div class="flex flex-wrap gap-2 mb-4"><span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">Machine Learning</span><span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Scikit-learn</span><span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Python</span></div><h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-3 group-hover:text-accent transition-colors">City House Price Prediction</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-6">A regression model that predicts house prices from location, area, age and amenities.</p><span class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 dark:text-white">View case study <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span></a></div></div></section>
+<section class="py-20"><div class="max-w-6xl mx-auto px-6"><div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-14 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-8">
+<div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+<div class="relative"><h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-3">Have a project in mind?</h2><p class="text-zinc-400">Building something with AI? Feel free to reach out.</p></div>
+<a href="contact.html" class="relative shimmer inline-flex bg-accent text-white font-display font-bold text-sm px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors self-start md:self-auto">Get in touch →</a></div></div></section>
+</main>
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+    <div><p class="font-display font-bold text-lg mb-2"><span>shubham</span><span class="text-accent">.ai</span></p><p class="text-zinc-500 dark:text-zinc-400">AI/ML Engineer &amp; AI Developer based in Mumbai.</p></div>
+    <nav class="flex flex-col gap-2 text-zinc-500 dark:text-zinc-400" aria-label="Footer"><a href="index.html" class="hover:text-accent transition-colors">Home</a><a href="about.html" class="hover:text-accent transition-colors">About</a><a href="experience.html" class="hover:text-accent transition-colors">Experience</a><a href="projects.html" class="hover:text-accent transition-colors">Projects</a><a href="contact.html" class="hover:text-accent transition-colors">Contact</a></nav>
+    <div class="flex flex-col gap-2 text-zinc-500 dark:text-zinc-400"><a href="mailto:shubhamsjbh@gmail.com" class="hover:text-accent transition-colors">shubhamsjbh@gmail.com</a><a href="https://www.linkedin.com/in/shubham-jadhav-b82096281" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">LinkedIn</a><a href="Shubham_Jadhav_Resume.pdf" download class="hover:text-accent transition-colors">Download resume</a></div>
+  </div>
+  <div class="border-t border-zinc-100 dark:border-zinc-900"><div class="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-zinc-400">
+    <p>© <span id="yr"></span> Shubham Jadhav. All rights reserved.</p>
+    <p>Template: Folio by Laurent Begey, distributed by <a href="https://themewagon.com/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">ThemeWagon</a></p></div></div>
+</footer>
+
+<script>
+function app() {
+  return {
+    dark: false, mm: false, sc: false,
+    init() {
+      this.dark = localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      this.$watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+      const onScroll = () => { this.sc = window.scrollY > 20; };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    }
+  }
+}
+</script>
+</body>
+</html>
