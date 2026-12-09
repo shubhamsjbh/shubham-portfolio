@@ -78,6 +78,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
 
+<canvas id="net" aria-hidden="true"></canvas>
 <div id="progress"></div><div id="glow"></div><div id="toast" role="status"></div>
 <div id="pal" role="dialog" aria-label="Command menu"><div class="box"><input type="text" placeholder="Type a command or ask about Shubham…" aria-label="Command or question" autocomplete="off"><div class="out"></div><div class="foot"><span><span class="kbd">↑↓</span> move</span><span><span class="kbd">Enter</span> select</span><span><span class="kbd">Esc</span> close</span></div></div></div>
 <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc||mm?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">

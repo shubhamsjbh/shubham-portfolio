@@ -96,6 +96,7 @@ body.has-glow #glow{opacity:1}
   #preloader{display:none}
 }
 
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#net{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:2}
 
 .hero-name{font-size:clamp(3.25rem,min(11vw,14vh),8rem)}
