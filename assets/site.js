@@ -145,7 +145,6 @@
   const pal = $('#pal');
   if (pal) {
     const input = $('input', pal), out = $('.out', pal);
-    const toggleTheme = () => { const h = document.documentElement; const a = Alpine && Alpine.$data ? Alpine.$data(h) : null; if (a) a.dark = !a.dark; };
     const actions = [
       { t: 'Go to Home', s: 'page', f: () => location.href = 'index.html' },
       { t: 'Go to About', s: 'page', f: () => location.href = 'about.html' },
@@ -157,8 +156,7 @@
       { t: 'Go to Contact', s: 'page', f: () => location.href = 'contact.html' },
       { t: 'Download resume', s: 'action', f: () => { const a = document.createElement('a'); a.href = 'Shubham_Jadhav_Resume.pdf'; a.download = ''; a.click(); } },
       { t: 'Copy email address', s: 'action', f: () => { navigator.clipboard && navigator.clipboard.writeText(EMAIL); toast('Copied ' + EMAIL); } },
-      { t: 'Open LinkedIn', s: 'link', f: () => open('https://www.linkedin.com/in/shubham-jadhav-b82096281', '_blank', 'noopener') },
-      { t: 'Toggle dark / light mode', s: 'action', f: toggleTheme }
+      { t: 'Open LinkedIn', s: 'link', f: () => open('https://www.linkedin.com/in/shubham-jadhav-b82096281', '_blank', 'noopener') }
     ];
     const kb = [
       [/skill|stack|tech|tool|know/, '<b>Skills</b>\nLanguages: Python, R, Java, JavaScript, SQL, Apps Script\nLibraries: Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow, OpenCV, PySpark\nGenAI: LangChain, LlamaIndex, RAG, Prompt Engineering, Hugging Face\nCloud: AWS, GCP, Azure AI, Docker, Kubernetes'],

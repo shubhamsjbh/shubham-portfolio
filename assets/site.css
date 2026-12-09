@@ -31,8 +31,8 @@ body.has-glow #glow{opacity:1}
 
 /* status pill */
 .pill{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;padding:.4rem .9rem;border-radius:99px;border:1px solid rgba(113,113,122,.35);background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
-.dot-live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.dot-live{width:8px;height:8px;border-radius:50%;background:#FF6B2B;box-shadow:0 0 0 0 rgba(255,107,43,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,107,43,0)}100%{box-shadow:0 0 0 0 rgba(255,107,43,0)}}
 
 /* word-by-word headline */
 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
@@ -97,3 +97,5 @@ body.has-glow #glow{opacity:1}
 }
 
 #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+
+.hero-name{font-size:clamp(3.25rem,min(11vw,14vh),8rem)}
