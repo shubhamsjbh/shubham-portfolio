@@ -78,7 +78,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
 <div id="preloader" aria-hidden="true"><div class="pl-top"><span>Shubham Jadhav</span><span>Portfolio '26</span></div><div><p class="pl-line mb-4">initialising…</p><div class="pl-count"><span class="pl-num">0</span><span>%</span></div><div class="pl-bar"><i></i></div></div></div>
-<canvas id="net" aria-hidden="true"></canvas>
+
 <div id="progress"></div><div id="glow"></div><div id="toast" role="status"></div>
 <div id="pal" role="dialog" aria-label="Command menu"><div class="box"><input type="text" placeholder="Type a command or ask about Shubham…" aria-label="Command or question" autocomplete="off"><div class="out"></div><div class="foot"><span><span class="kbd">↑↓</span> move</span><span><span class="kbd">Enter</span> select</span><span><span class="kbd">Esc</span> close</span></div></div></div>
 <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc||mm?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
@@ -95,6 +95,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 </header>
 <main>
 <div class="min-h-[100svh] flex flex-col"><section class="relative flex-1 flex items-center pt-16 overflow-hidden">
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="absolute top-1/4 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
   <div class="relative z-10 max-w-6xl mx-auto px-6 py-10 w-full pointer-events-none [&_a]:pointer-events-auto">
    <div class="grid lg:grid-cols-12 gap-12 items-center"><div class="lg:col-span-7">

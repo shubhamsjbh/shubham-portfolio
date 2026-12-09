@@ -59,7 +59,7 @@
 
   /* ---------- site-wide network canvas ---------- */
   const cv = $('#net');
-  if (cv && !reduce) {
+  if (cv && !reduce && cv.parentElement === document.body) {
     const ctx = cv.getContext('2d');
     let W, H, pts = [], mouse = { x: -999, y: -999 };
     const size = () => {
@@ -93,6 +93,37 @@
         const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
         if (dm < 170) { ctx.strokeStyle = `rgba(255,107,43,${.6 * (1 - dm / 170)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
         ctx.fillStyle = dm < 170 ? '#FF6B2B' : 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(a.x, a.y, 2, 0, 7); ctx.fill();
+      }
+    })();
+  }
+
+    if (cv && !reduce && cv.parentElement !== document.body) {
+    const ctx = cv.getContext('2d'); let W, H, pts = [], mouse = { x: -999, y: -999 };
+    const size = () => { const r = cv.parentElement.getBoundingClientRect(); W = cv.width = r.width; H = cv.height = r.height; const n = Math.min(90, Math.floor(W * H / 14000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 })); };
+    size(); addEventListener('resize', size);
+    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    cv.parentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
+    (function draw() {
+      requestAnimationFrame(draw); if (!vis) return;
+      ctx.clearRect(0, 0, W, H);
+      const dark = document.documentElement.classList.contains('dark');
+      const base = dark ? '255,255,255' : '24,24,27';
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 140) { p.x -= dx / d * 1.2; p.y -= dy / d * 1.2; }
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let k = i + 1; k < pts.length; k++) {
+          const b = pts[k], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 120) { ctx.strokeStyle = `rgba(${base},${.12 * (1 - d / 120)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (dm < 170) { ctx.strokeStyle = `rgba(255,107,43,${.6 * (1 - dm / 170)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        ctx.fillStyle = dm < 170 ? '#FF6B2B' : `rgba(${base},.35)`; ctx.beginPath(); ctx.arc(a.x, a.y, 2, 0, 7); ctx.fill();
       }
     })();
   }
